@@ -22,7 +22,7 @@ export default function RootLayout({
       lang="en"
       className={`${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative selection:bg-green selection:text-background">
+      <body className="min-h-full flex flex-col relative selection:bg-green selection:text-background crt-bloom">
         <div className="scanline" />
         {children}
       </body>

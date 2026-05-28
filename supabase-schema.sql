@@ -22,3 +22,7 @@ CREATE POLICY "Allow anonymous insert" ON system_logs
 CREATE POLICY "Allow anonymous read" ON system_logs
     FOR SELECT
     USING (true);
+
+-- Indexes to optimize history loading and query times
+CREATE INDEX IF NOT EXISTS idx_system_logs_user_id ON system_logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_system_logs_created_at ON system_logs(created_at DESC);

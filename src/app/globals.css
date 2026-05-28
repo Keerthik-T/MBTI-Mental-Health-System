@@ -6,6 +6,44 @@
   --terminal-cyan: #00d1ff;
   --terminal-green: #00ff00;
   --terminal-error: #ff003c;
+  --scanline-opacity: 0.12;
+}
+
+/* Theme configurations mapping to root CSS variables */
+.theme-matrix {
+  --background: #020617;
+  --foreground: #00ff00;
+  --terminal-cyan: #00d1ff;
+  --terminal-green: #00ff00;
+  --terminal-error: #ff003c;
+  --scanline-opacity: 0.15;
+}
+
+.theme-amber {
+  --background: #110700;
+  --foreground: #ffb000;
+  --terminal-cyan: #ffd000;
+  --terminal-green: #ffb000;
+  --terminal-error: #ff4500;
+  --scanline-opacity: 0.18;
+}
+
+.theme-vaporwave {
+  --background: #0f051d;
+  --foreground: #ff007f;
+  --terminal-cyan: #00ffff;
+  --terminal-green: #bd00ff;
+  --terminal-error: #ff0055;
+  --scanline-opacity: 0.1;
+}
+
+.theme-dark {
+  --background: #090d16;
+  --foreground: #e2e8f0;
+  --terminal-cyan: #38bdf8;
+  --terminal-green: #10b981;
+  --terminal-error: #f43f5e;
+  --scanline-opacity: 0.04;
 }
 
 @theme inline {
@@ -22,6 +60,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-mono);
+  transition: background 0.4s ease, color 0.4s ease;
 }
 
 /* Custom Scrollbar for Terminal aesthetic */
@@ -29,14 +68,15 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #00ff00;
+  background: var(--terminal-green);
   border-radius: 4px;
+  opacity: 0.7;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00d1ff;
+  background: var(--terminal-cyan);
 }
 
 /* Scanline effect */
@@ -50,10 +90,54 @@ body {
     to bottom,
     rgba(255,255,255,0),
     rgba(255,255,255,0) 50%,
-    rgba(0,0,0,0.2) 50%,
-    rgba(0,0,0,0.2)
+    rgba(0,0,0,0.25) 50%,
+    rgba(0,0,0,0.25)
   );
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 50;
+  opacity: var(--scanline-opacity);
+  transition: opacity 0.4s ease;
+}
+
+/* Retro CRT screen bloom effect */
+.crt-bloom {
+  position: relative;
+}
+.crt-bloom::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: radial-gradient(circle, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 120%);
+  opacity: 1;
+  z-index: 49;
+  pointer-events: none;
+}
+
+/* Subtle pulse for terminal cursor */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--terminal-green);
+  animation: cursor-blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* Glow effects */
+.glow-green {
+  text-shadow: 0 0 8px var(--terminal-green);
+}
+.glow-cyan {
+  text-shadow: 0 0 8px var(--terminal-cyan);
+}
+.glow-error {
+  text-shadow: 0 0 8px var(--terminal-error);
 }

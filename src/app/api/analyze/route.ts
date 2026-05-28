@@ -47,7 +47,7 @@ export async function POST(req: Request) {
           content: rant,
         },
       ],
-      model: 'llama-3.1-70b-versatile',
+      model: 'llama-3.3-70b-versatile',
       response_format: { type: 'json_object' },
       temperature: 0.3,
     });
@@ -59,7 +59,17 @@ export async function POST(req: Request) {
     }
 
     const parsedResult = JSON.parse(result);
-    return NextResponse.json(parsedResult);
+    
+    // Safety fallback validation to protect frontend parsing
+    const verifiedResult = {
+      scores: parsedResult.scores || {
+        ti: 0.5, te: 0.5, fi: 0.5, fe: 0.5, ni: 0.5, ne: 0.5, si: 0.5, se: 0.5
+      },
+      fault_detected: parsedResult.fault_detected || "Nominal State",
+      patch_notes: parsedResult.patch_notes || "All cognitive systems operating in optimal alignment."
+    };
+
+    return NextResponse.json(verifiedResult);
 
   } catch (error: any) {
     console.error('Groq API Error:', error);
