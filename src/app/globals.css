@@ -1,85 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617; /* Midnight black */
-  --foreground: #00ff00; /* Neon green */
-  --terminal-cyan: #00d1ff;
-  --terminal-green: #00ff00;
-  --terminal-error: #ff003c;
-  --scanline-opacity: 0.12;
+  --background: #030712;
+  --surface: #070d1b;
+  --foreground: #22c55e;
+  --terminal-cyan: #22d3ee;
+  --terminal-green: #22c55e;
+  --terminal-amber: #f59e0b;
+  --terminal-error: #f43f5e;
+  --scanline-opacity: 0.06;
 }
 
 /* Theme configurations mapping to root CSS variables */
 .theme-matrix {
-  --background: #020617;
-  --foreground: #00ff00;
+  --background: #020611;
+  --surface: #060d1c;
+  --foreground: #00e676;
   --terminal-cyan: #00d1ff;
-  --terminal-green: #00ff00;
-  --terminal-error: #ff003c;
-  --scanline-opacity: 0.15;
+  --terminal-green: #00e676;
+  --terminal-amber: #ffb020;
+  --terminal-error: #ff3355;
+  --scanline-opacity: 0.07;
 }
 
 .theme-amber {
-  --background: #110700;
+  --background: #0f0802;
+  --surface: #180d04;
   --foreground: #ffb000;
-  --terminal-cyan: #ffd000;
+  --terminal-cyan: #ffd166;
   --terminal-green: #ffb000;
-  --terminal-error: #ff4500;
-  --scanline-opacity: 0.18;
+  --terminal-amber: #ff8c00;
+  --terminal-error: #ff4d4d;
+  --scanline-opacity: 0.08;
 }
 
 .theme-vaporwave {
-  --background: #0f051d;
-  --foreground: #ff007f;
-  --terminal-cyan: #00ffff;
-  --terminal-green: #bd00ff;
-  --terminal-error: #ff0055;
-  --scanline-opacity: 0.1;
+  --background: #0c041a;
+  --surface: #140829;
+  --foreground: #f472b6;
+  --terminal-cyan: #22d3ee;
+  --terminal-green: #c084fc;
+  --terminal-amber: #fbbf24;
+  --terminal-error: #fb7185;
+  --scanline-opacity: 0.05;
 }
 
 .theme-dark {
   --background: #090d16;
+  --surface: #0f172a;
   --foreground: #e2e8f0;
   --terminal-cyan: #38bdf8;
   --terminal-green: #10b981;
+  --terminal-amber: #f59e0b;
   --terminal-error: #f43f5e;
-  --scanline-opacity: 0.04;
+  --scanline-opacity: 0.03;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-cyan: var(--terminal-cyan);
   --color-green: var(--terminal-green);
+  --color-amber: var(--terminal-amber);
   --color-error: var(--terminal-error);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-sans: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-mono);
-  transition: background 0.4s ease, color 0.4s ease;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
 /* Custom Scrollbar for Terminal aesthetic */
+.custom-scrollbar::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
+.custom-scrollbar::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: transparent;
 }
+.custom-scrollbar::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background: var(--terminal-green);
-  border-radius: 4px;
-  opacity: 0.7;
+  background: color-mix(in srgb, var(--terminal-green) 35%, transparent);
+  border-radius: 9999px;
 }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--terminal-cyan);
+  background: color-mix(in srgb, var(--terminal-cyan) 70%, transparent);
 }
 
-/* Scanline effect */
+/* Subtle CRT Scanline effect */
 .scanline {
   position: fixed;
   top: 0;
@@ -88,19 +104,19 @@ body {
   height: 100vh;
   background: linear-gradient(
     to bottom,
-    rgba(255,255,255,0),
-    rgba(255,255,255,0) 50%,
-    rgba(0,0,0,0.25) 50%,
-    rgba(0,0,0,0.25)
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(0, 0, 0, 0.22)
   );
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 50;
   opacity: var(--scanline-opacity);
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
 
-/* Retro CRT screen bloom effect */
+/* Retro CRT screen vignette */
 .crt-bloom {
   position: relative;
 }
@@ -108,36 +124,20 @@ body {
   content: " ";
   display: block;
   position: fixed;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: radial-gradient(circle, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 120%);
+  inset: 0;
+  background: radial-gradient(circle, rgba(18, 16, 16, 0) 58%, rgba(0, 0, 0, 0.28) 120%);
   opacity: 1;
   z-index: 49;
   pointer-events: none;
 }
 
-/* Subtle pulse for terminal cursor */
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.terminal-cursor {
-  display: inline-block;
-  width: 8px;
-  height: 15px;
-  background: var(--terminal-green);
-  animation: cursor-blink 1s step-end infinite;
-  vertical-align: middle;
-  margin-left: 4px;
-}
-
-/* Glow effects */
+/* Glow utilities */
 .glow-green {
-  text-shadow: 0 0 8px var(--terminal-green);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--terminal-green) 55%, transparent);
 }
 .glow-cyan {
-  text-shadow: 0 0 8px var(--terminal-cyan);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--terminal-cyan) 55%, transparent);
 }
 .glow-error {
-  text-shadow: 0 0 8px var(--terminal-error);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--terminal-error) 55%, transparent);
 }
